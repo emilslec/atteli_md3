@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>Šķēlumu kontūru metode</title>
+    <style>
+        body {
+            margin: 0;
+            overflow: hidden;
+        }
+        canvas {
+            display: block;
+            background: #000;
+        }
+    </style>
+</head>
+<body>
+    <canvas id="canvas"></canvas>
+    <div id="controls">
+        <select id="options" multiple size="6">
+            <option value="0">Kaut kas</option>
+            <option value="1">Sombrero</option>
+            <option value="2">Olu kaste</option>
+            <option value="3">Gausa pauguri</option>
+            <option value="4">Sedli</option>
+            <option value="5">Riņķviļņi</option>
+            <option value="6">Sombrero + plakne</option>
+        </select>
+        <button id="show">Rāda</button>
+        <div>
+            <label>Augstuma mērogs (cik f(x, y) ietekmē augstumu canvas): <span id="zScaleValue">160</span></label><br>
+            <input type="range" id="zScale" min="10" max="300" value="160">
+        </div>
+        <div>
+            <label>Dziļuma mērogs (cik y ietekmē augstumu canvas): <span id="depthScaleValue">40</span></label><br>
+            <input type="range" id="depthScale" min="5" max="100" value="40">
+        </div>
+    </div>
+    <div id="adder">
+        <h4> Var izvēlēties vairākas virsmas reizē</h4>
+        <h4> Sava virsma - divu paremetru funkcija z = f(x, y): ( 2*sin(x)*cos(y) )</h4>
+        <input type="text" id="formula" size="30" placeholder="2*sin(x)*cos(y)">
+        <button id="add">Pievienot</button>
+    </div>
+
+</body>
+<script src="dist/main.js"></script>
+<style>
+    div {
+        position: absolute;
+        z-index: 10;
+        color:white;
+    }
+    #controls {
+        top: 50px;
+        left: 10px;
+    }
+    #controls div {
+        position: static;
+        margin-top: 8px;
+    }
+    #adder {
+        top: 10px;
+        left: 1000px;
+    }
+</style>
+</html>
